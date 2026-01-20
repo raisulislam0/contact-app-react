@@ -65,7 +65,9 @@ export const ContactProvider = ({ children }) => {
   const [state, dispatch] = useReducer(contactReducer, initialState);
 
   // API Base URL
-  const API_URL = 'http://localhost:3001/contacts';
+  const API_URL = process.env.NODE_ENV === 'production' 
+    ? '/.netlify/functions/contacts'
+    : 'http://localhost:3001/contacts';
 
   // Fetch all contacts
   const fetchContacts = async () => {
