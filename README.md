@@ -4,7 +4,7 @@ A contact app built with React and JSON Server.
 Author: Raisul Islam
 Email: raisul.aust1@gmail.com
 Phone: 01731625598
-Live Link: https://contact-app-react-raisul.netlify.app/
+Live Link: https://candid-entremet-560600.netlify.app/
 
 
 # Getting Started with Create React App
