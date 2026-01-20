@@ -3,6 +3,6 @@
   publish = "build"
 
 [[redirects]]
-  from = "/.netlify/functions/contacts/*"
-  to = "/.netlify/functions/contacts"
+  from = "/api/*"
+  to = "/.netlify/functions/:splat"
   status = 200

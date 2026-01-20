@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useReducer, useEffect } from 'react';
+import React, { createContext, useContext, useReducer, useEffect, useCallback } from 'react';
 
 // Create Context
 const ContactContext = createContext();
@@ -69,18 +69,21 @@ export const ContactProvider = ({ children }) => {
     ? '/.netlify/functions/contacts'
     : 'http://localhost:3001/contacts';
 
-  // Fetch all contacts
-  const fetchContacts = async () => {
+  // Fetch all contacts - wrapped in useCallback
+  const fetchContacts = useCallback(async () => {
     dispatch({ type: ACTIONS.SET_LOADING, payload: true });
     try {
       const response = await fetch(API_URL);
       if (!response.ok) throw new Error('Failed to fetch contacts');
       const data = await response.json();
-      dispatch({ type: ACTIONS.SET_CONTACTS, payload: data });
+      
+      // Handle different API response structures
+      const contactsArray = Array.isArray(data) ? data : (data.record?.contacts || data.contacts || []);
+      dispatch({ type: ACTIONS.SET_CONTACTS, payload: contactsArray });
     } catch (error) {
       dispatch({ type: ACTIONS.SET_ERROR, payload: error.message });
     }
-  };
+  }, [API_URL]);
 
   // Get single contact by ID
   const getContact = async (contactId) => {
@@ -161,7 +164,7 @@ export const ContactProvider = ({ children }) => {
   // Load contacts on component mount
   useEffect(() => {
     fetchContacts();
-  }, []);
+  }, [fetchContacts]);
 
   // Context value
   const value = {
