@@ -1,0 +1,21 @@
+/* Copy your existing custom.css content here */
+body {
+  font-family: 'Varela Round', sans-serif;
+}
+
+.btn-circle {
+  border-radius: 50%;
+  width: 35px;
+  height: 35px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card-title {
+  background-color: #f8f9fa;
+  border-bottom: 1px solid #dee2e6;
+}
+
+/* Add any other custom styles from your original CSS */
